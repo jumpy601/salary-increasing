@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>研究賺錢 · 使用者研究平台清單</title>
+<meta name="description" content="台灣可用、全球可申請、支援 PayPal 的使用者研究有償平台，依難度與報酬分級。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="研究賺錢">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <h1 class="brand">研究賺錢</h1>
+    <div class="topbar-meta" id="topbarMeta"></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 首頁 -->
+    <section id="view-feed" class="view" aria-label="平台動態">
+      <div class="stories" id="stories" role="tablist" aria-label="快速篩選"></div>
+      <div class="sortbar" role="group" aria-label="排序方式">
+        <span class="sortbar-label">排序</span>
+        <button class="seg" data-sort="difficulty" aria-pressed="true">難度 低→高</button>
+        <button class="seg" data-sort="reward" aria-pressed="false">報酬 高→低</button>
+        <button class="seg" data-sort="ev" aria-pressed="false">期望值 高→低</button>
+      </div>
+      <p class="sort-hint" id="sortHint"></p>
+      <div id="feed"></div>
+    </section>
+
+    <!-- 比較 -->
+    <section id="view-compare" class="view" hidden aria-label="平台比較">
+      <h2 class="section-title">一表比較</h2>
+      <p class="section-sub">點欄位標題可排序。難度與通過率為主觀估計。</p>
+      <div class="table-wrap"><table id="compareTable"></table></div>
+    </section>
+
+    <!-- 準備清單 -->
+    <section id="view-prep" class="view" hidden aria-label="準備清單">
+      <h2 class="section-title">申請前準備</h2>
+      <p class="section-sub">卡關通常不在找不到平台，而在通過篩選。先把這些備齊。</p>
+      <div id="prepList" class="prep-list"></div>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="prepBar"></div></div>
+      <p class="progress-text" id="prepText"></p>
+    </section>
+
+    <!-- 我的進度 -->
+    <section id="view-mine" class="view" hidden aria-label="我的進度">
+      <h2 class="section-title">我的進度</h2>
+      <p class="section-sub">在首頁卡片上更新狀態，這裡會自動整理。資料只存在這台裝置。</p>
+      <div id="mineList"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主選單">
+    <button class="tab" data-view="feed" aria-current="page"><span class="tab-ico" aria-hidden="true">⌂</span><span>首頁</span></button>
+    <button class="tab" data-view="compare"><span class="tab-ico" aria-hidden="true">▤</span><span>比較</span></button>
+    <button class="tab" data-view="prep"><span class="tab-ico" aria-hidden="true">✓</span><span>準備</span></button>
+    <button class="tab" data-view="mine"><span class="tab-ico" aria-hidden="true">☺</span><span>我的</span><span class="badge-dot" id="mineBadge" hidden></span></button>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
