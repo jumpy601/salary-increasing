@@ -72,12 +72,20 @@
     return data.platforms.filter(f.test).sort(SORTS[sort].cmp);
   }
 
+  const primaryUrl = p => p.tasks_url || p.signup_url || p.url;
+  const isPublic = p => !!p.tasks_url;
+
   function checksLine(p) {
-    const c = p.checks;
-    if (!c) return '尚未自動檢查';
-    const day = (c.checked_at || '').slice(0, 10);
-    const reach = c.reachable === true ? '網站可連線' : c.reachable === 'blocked' ? '網站擋住自動檢查（不代表失效）' : '本次無法連線';
-    return `${reach}${day ? '（' + day + '）' : ''}`;
+    const links = p.checks && p.checks.links;
+    if (!links) return '連結尚未自動檢查';
+    const vals = Object.values(links);
+    const day = (p.checks.checked_at || '').slice(0, 10);
+    const dead = vals.filter(l => l.reachable === false).length;
+    const blocked = vals.filter(l => l.reachable === 'blocked').length;
+    const tail = day ? '（' + day + '）' : '';
+    if (dead) return `⚠ ${dead} 個連結目前打不開${tail}`;
+    if (blocked) return `連結被網站擋住自動檢查，不代表失效${tail}`;
+    return `連結檢查正常${tail}`;
   }
 
   function postHTML(p) {
@@ -89,13 +97,18 @@
       <div class="post-head">
         <div class="avatar-ring"><div class="avatar" aria-hidden="true">${esc(initials(p))}</div></div>
         <div class="grow"><div class="post-name">${esc(p.name)}</div><div class="post-sub">${esc(p.category)} · ${esc(p.language)}</div></div>
-        <a class="visit" href="${esc(p.signup_url)}" target="_blank" rel="noopener noreferrer" aria-label="前往 ${esc(p.name)} 申請（另開視窗）">前往申請</a>
       </div>
-      <div class="hero" data-cat="${esc(p.category)}">
+      <a class="hero" data-cat="${esc(p.category)}" href="${esc(primaryUrl(p))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)}：${isPublic(p) ? '查看公開任務' : '前往註冊'}（另開視窗）">
         <span class="hero-tag">難度 ${DIFF_LABEL[p.difficulty]}</span>
         <span class="hero-pay">${esc(pay)}</span>
         <div class="hero-big">${esc(p.hero_big)}</div>
         <div class="hero-small">${esc(p.hero_small)}</div>
+        <span class="hero-go" aria-hidden="true">點此前往 ↗</span>
+      </a>
+      <div class="go">
+        <a class="go-btn" href="${esc(primaryUrl(p))}" target="_blank" rel="noopener noreferrer">${isPublic(p) ? '查看公開任務' : '前往註冊'} ↗</a>
+        <div class="go-sub">${isPublic(p) ? '公開案源頁，不用登入就能瀏覽' : '案源要登入後才看得到，會先帶你到註冊頁'}</div>
+        <div class="go-links">${p.tasks_url && p.signup_url && p.signup_url !== p.tasks_url ? `<a href="${esc(p.signup_url)}" target="_blank" rel="noopener noreferrer">註冊頁</a>` : ''}${p.login_url ? `<a href="${esc(p.login_url)}" target="_blank" rel="noopener noreferrer">已有帳號？登入</a>` : ''}</div>
       </div>
       <div class="actions">
         <button class="act" data-act="fav" aria-pressed="${st.fav}" aria-label="想申請：${esc(p.name)}"><span class="ico" aria-hidden="true">${st.fav ? '♥' : '♡'}</span><span>想申請</span></button>
@@ -108,8 +121,9 @@
       </div>
       <div class="caption"><b>${esc(p.name)}</b> ${esc(p.tasks)}。${esc(p.reward_text)}。</div>
       <div class="badges">${badges || '<span class="badge" data-l="good">無特殊門檻</span>'}</div>
+      ${p.caveat ? `<div class="caveat" role="note">⚠ ${esc(p.caveat)}</div>` : ''}
       <div class="tip">💡 ${esc(p.tip)}</div>
-      <div class="meta">來源：${esc(p.source)} · ${esc(checksLine(p))}</div>
+      <div class="meta">來源：${esc(p.source)}<br>${p.unverified && p.unverified.length ? '待查證：' + esc(p.unverified.join('、')) + '<br>' : ''}${esc(checksLine(p))}</div>
     </article>`;
   }
 
@@ -166,7 +180,7 @@
     if (wish.length) groups.push(['想申請', wish]);
     $('#mineList').innerHTML = groups.length
       ? groups.map(([h, ps]) => `<div class="mine-group"><h3 class="mine-h">${h}（${ps.length}）</h3>` +
-        ps.map(p => `<div class="mine-row"><div class="avatar-ring" style="width:36px;height:36px"><div class="avatar" style="font-size:13px" aria-hidden="true">${esc(initials(p))}</div></div><div class="grow"><div class="n">${esc(byId[p.id].name)}</div><div class="s">${esc(p.hero_big)} · ${esc(p.category)}</div></div><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">開啟</a></div>`).join('') + '</div>').join('')
+        ps.map(p => `<div class="mine-row"><div class="avatar-ring" style="width:36px;height:36px"><div class="avatar" style="font-size:13px" aria-hidden="true">${esc(initials(p))}</div></div><div class="grow"><div class="n">${esc(byId[p.id].name)}</div><div class="s">${esc(p.hero_big)} · ${esc(p.category)}</div></div><a class="visit" href="${esc(primaryUrl(p))}" target="_blank" rel="noopener noreferrer" aria-label="開啟 ${esc(p.name)}（另開視窗）">開啟</a></div>`).join('') + '</div>').join('')
       : '<div class="empty">還沒有紀錄。到首頁按「想申請」或更新狀態，這裡就會出現。</div>';
     const n = data.platforms.filter(p => get(p.id).s > 0 || get(p.id).fav).length;
     const dot = $('#mineBadge');

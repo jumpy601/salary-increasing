@@ -6,6 +6,8 @@
   --line: #dbdbdb;
   --accent: #0095f6;
   --accent-ink: #ffffff;
+  --btn: #0a58ca;
+  --btn-ink: #ffffff;
   --good: #1b7f3b;
   --good-bg: #e6f4ea;
   --info: #3c4a5c;
@@ -30,6 +32,8 @@
     --line: #2f2f2f;
     --accent: #4db5ff;
     --accent-ink: #00121f;
+    --btn: #4db5ff;
+    --btn-ink: #00121f;
     --good: #7fd69a;
     --good-bg: #12301c;
     --info: #c7d0dc;
@@ -97,12 +101,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .post-name { font-weight: 700; font-size: 14px; line-height: 1.2; }
 .post-sub { font-size: 12px; color: var(--muted); }
 .post-head .grow { flex: 1; min-width: 0; }
-.visit { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: var(--accent); font-weight: 700; font-size: 14px; text-decoration: none; }
+.visit { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: var(--btn); font-weight: 700; font-size: 14px; text-decoration: none; }
 
 .hero {
   position: relative; aspect-ratio: 2.3 / 1; min-height: 150px; width: 100%;
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-  color: #fff; padding: 16px;
+  color: #fff; padding: 16px; text-decoration: none; -webkit-tap-highlight-color: transparent;
   background: linear-gradient(135deg, var(--hero-a), var(--hero-b) 60%, var(--hero-c));
 }
 .hero[data-cat="易用性測試"] { --hero-a: #4f5bd5; --hero-b: #962fbf; --hero-c: #d62976; }
@@ -112,6 +116,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero[data-cat="深度訪談"] { --hero-a: #b0204a; --hero-b: #e8503a; --hero-c: #f9a03f; }
 .hero-big { font-size: 34px; font-weight: 800; line-height: 1.1; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
 .hero-small { margin-top: 6px; font-size: 14px; font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.hero-go { position: absolute; bottom: 10px; left: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.92); color: #111; font-size: 12px; font-weight: 800; }
+.hero:active { filter: brightness(.92); }
+.go { padding: 10px 14px 0; }
+.go-btn { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 10px; background: var(--btn); color: var(--btn-ink); font-weight: 800; font-size: 15px; text-decoration: none; }
+.go-btn:active { filter: brightness(.9); }
+.go-sub { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; }
+.go-links { display: flex; justify-content: center; gap: 16px; }
+.go-links a { min-height: 40px; display: inline-flex; align-items: center; font-size: 13px; color: var(--btn); font-weight: 700; }
+.go-links:empty { display: none; }
+.caveat { margin: 8px 14px 0; padding: 8px 10px; border-radius: 8px; background: var(--hard-bg); color: var(--hard); font-size: 13px; font-weight: 600; }
 .hero-tag { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,.55); font-size: 12px; font-weight: 700; }
 .hero-pay { position: absolute; bottom: 10px; right: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,.55); font-size: 12px; font-weight: 700; }
 

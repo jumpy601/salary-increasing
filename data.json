@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": null,
-  "note": "報酬、門檻、難度欄位為人工整理，來源為使用者提供的網路搜尋資料，尚未逐一驗證。checks 欄位由 scripts/refresh.mjs 自動更新（只記錄網站可否連線與是否提及 PayPal，不會改動報酬數字）。difficulty / pass_chance 為主觀估計，非官方數據。",
+  "note": "報酬、門檻、難度欄位為人工整理，來源為使用者提供的網路搜尋資料，尚未逐一驗證。checks 欄位由 scripts/refresh.mjs 自動更新（只記錄網站可否連線與是否提及 PayPal，不會改動報酬數字）。difficulty / pass_chance 為主觀估計，非官方數據。 links_verified_at 為連結網址（註冊頁、公開任務頁）經官方搜尋結果確認存在的日期；unverified 欄位列出尚未確認的說法。",
   "threshold_types": {
     "speak_en": {
       "label": "需英文口說",
@@ -34,6 +34,22 @@
     "zh_ok": {
       "label": "支援中文",
       "level": "good"
+    },
+    "id_verify": {
+      "label": "需身分證件驗證",
+      "level": "warn"
+    },
+    "qual_test": {
+      "label": "需通過不計酬資格測試",
+      "level": "warn"
+    },
+    "sms_verify": {
+      "label": "需手機簡訊驗證",
+      "level": "info"
+    },
+    "paypal_unconfirmed": {
+      "label": "PayPal 待確認",
+      "level": "hard"
     }
   },
   "platforms": [
@@ -44,7 +60,7 @@
       "url": "https://www.usertesting.com/",
       "signup_url": "https://www.usertesting.com/get-paid-to-test",
       "tasks": "邊操作網站或原型、邊錄螢幕並用口說講出想法；另有真人即時訪談",
-      "reward_text": "單次 15～20 分鐘約 $10；真人訪談 $30～$120",
+      "reward_text": "依測試類型、長度與需求而異；舊版 FAQ 標示 15～20 分鐘約 $10（可能已過時）",
       "reward_usd_min": 10,
       "reward_usd_max": 120,
       "est_hourly_min": 30,
@@ -55,25 +71,32 @@
         "PayPal"
       ],
       "tw_ok": true,
-      "language": "英文為主",
+      "language": "需能用英文、德文或法文邊操作邊說出想法",
       "thresholds": [
         "speak_en",
         "screener",
         "device"
       ],
-      "tip": "先完成註冊時的範例測試；個人檔案越完整，被配對到的案子越多。",
+      "tip": "申請流程：確認 Email → 設定 PayPal → 填個人資料 → 完成練習測試，約 15～20 分鐘，通常幾天內回覆。付款約在完成後 14 天。",
       "checks": null,
-      "source": "使用者提供（未驗證）",
+      "source": "使用者提供＋官方頁面（2026-12-09 查證申請流程與付款方式）",
       "hero_big": "$10 起",
-      "hero_small": "15～20 分鐘／次；訪談最高 $120",
-      "initials": "UT"
+      "hero_small": "依測試類型與長度而異（$10 為舊版 FAQ 數字）",
+      "initials": "UT",
+      "tasks_url": null,
+      "unverified": [
+        "報酬金額（官方稱依案而異）",
+        "台灣可否註冊與收款"
+      ],
+      "caveat": null,
+      "login_url": null
     },
     {
       "id": "userfeel",
       "name": "Userfeel",
       "category": "易用性測試",
       "url": "https://www.userfeel.com/",
-      "signup_url": "https://www.userfeel.com/become-a-tester",
+      "signup_url": "https://www.userfeel.com/tester-faq",
       "tasks": "錄屏易用性測試，部分專案提供中文",
       "reward_text": "10～20 分鐘約 $10",
       "reward_usd_min": 10,
@@ -89,22 +112,32 @@
       "tw_ok": true,
       "language": "支援繁體中文與英文",
       "thresholds": [
-        "zh_ok",
-        "device"
+        "qual_test",
+        "device",
+        "zh_ok"
       ],
-      "tip": "有中文專案是少數能不靠英文口說的入口，適合先暖身。",
+      "tip": "新手要先通過不計酬的資格測試（驗證麥克風、鏡頭與口說品質）。電腦需 Windows／Mac，手機測試要裝 Userfeel App。",
       "checks": null,
-      "source": "使用者提供（未驗證）",
+      "source": "使用者提供；申請流程為官方頁面查證（2026-12-09）",
       "hero_big": "$10",
       "hero_small": "10～20 分鐘／次",
-      "initials": "UF"
+      "initials": "UF",
+      "tasks_url": null,
+      "unverified": [
+        "繁體中文支援",
+        "報酬金額",
+        "PayPal／Payoneer 付款",
+        "台灣可否註冊與收款"
+      ],
+      "caveat": null,
+      "login_url": null
     },
     {
       "id": "playbookux",
       "name": "PlaybookUX",
       "category": "易用性測試",
       "url": "https://www.playbookux.com/",
-      "signup_url": "https://www.playbookux.com/become-a-participant/",
+      "signup_url": "https://tester.playbookux.com/sign-up",
       "tasks": "無主持人（Unmoderated）錄屏測試",
       "reward_text": "10～20 分鐘約 $10",
       "reward_usd_min": 10,
@@ -123,24 +156,31 @@
         "screener",
         "device"
       ],
-      "tip": "全球可註冊，但要通過每個案子的篩選才能接案。",
+      "tip": "免費建立測試者帳號 → 填個人資料 → 完成練習測試後即可接案。官方 FAQ 提到 PayPal 付款。",
       "checks": null,
-      "source": "使用者提供（未驗證）",
+      "source": "使用者提供＋官方頁面（2026-12-09 查證註冊網址與付款方式）",
       "hero_big": "$10",
       "hero_small": "10～20 分鐘／次",
-      "initials": "PB"
+      "initials": "PB",
+      "login_url": "https://tester.playbookux.com/sign-in",
+      "tasks_url": null,
+      "unverified": [
+        "報酬金額（官方文章為舊版：無主持人 $10、有主持人 $30／$60）",
+        "台灣可否註冊與收款"
+      ],
+      "caveat": null
     },
     {
       "id": "usercrowd",
       "name": "UserCrowd",
       "category": "快速任務",
       "url": "https://www.usercrowd.com/",
-      "signup_url": "https://www.usercrowd.com/",
+      "signup_url": "https://app.usercrowd.com/users/sign_up",
       "tasks": "1～10 分鐘的點擊、設計偏好問答",
-      "reward_text": "單題約 $0.20～$2.60",
+      "reward_text": "測驗約 $0.20／分鐘（多數 $0.20～$1.00）；訪談 60 分鐘約 $52.50；餘額滿 $10 可提領",
       "reward_usd_min": 0.2,
       "reward_usd_max": 2.6,
-      "est_hourly_min": 3,
+      "est_hourly_min": 12,
       "est_hourly_max": 15,
       "difficulty": 1,
       "pass_chance": 4,
@@ -149,20 +189,29 @@
       ],
       "tw_ok": true,
       "language": "英文介面，任務多為點選",
-      "thresholds": [],
-      "tip": "不需要口說，適合碎片時間；單價低，不要期待當主要收入。",
+      "thresholds": [
+        "sms_verify",
+        "min_payout"
+      ],
+      "tip": "由 Lyssna 營運，僅 PayPal 付款，約 7 個工作天入帳。官方自己都說不適合當主要收入。每人限一個帳號，刪除後無法再註冊。",
       "checks": null,
-      "source": "使用者提供（未驗證；PayPal 支援待確認）",
-      "hero_big": "$0.2～$2.6",
-      "hero_small": "1～10 分鐘／題",
-      "initials": "UC"
+      "source": "使用者提供＋官方說明頁（2026-12-09 查證報酬、付款與提領門檻）",
+      "hero_big": "約 $0.20／分鐘",
+      "hero_small": "多數測驗 $0.20～$1；訪談 60 分鐘約 $52.5",
+      "initials": "UC",
+      "tasks_url": null,
+      "unverified": [
+        "台灣可否註冊與收款"
+      ],
+      "caveat": null,
+      "login_url": null
     },
     {
       "id": "utest",
       "name": "uTest",
       "category": "軟體／App 測試",
       "url": "https://www.utest.com/",
-      "signup_url": "https://www.utest.com/signup",
+      "signup_url": "https://www.utest.com/projects",
       "tasks": "找 Bug、功能測試、AI 訓練任務",
       "reward_text": "依任務與發現的 Bug 數量計價",
       "reward_usd_min": null,
@@ -181,12 +230,19 @@
         "tech",
         "screener"
       ],
-      "tip": "提供新手教學；收入取決於抓 Bug 的品質，新手前期常是零。",
+      "tip": "專案看板每天更新、可直接瀏覽；申請專案要先加入社群（看板上每個專案底部有 Join 連結）。多數專案只有被邀請才會通知你。",
       "checks": null,
-      "source": "使用者提供（未驗證）",
+      "source": "使用者提供＋官方專案看板（2026-12-09 查證）",
       "hero_big": "依 Bug 計價",
       "hero_small": "按任務與發現數量",
-      "initials": "uT"
+      "initials": "uT",
+      "tasks_url": "https://www.utest.com/projects",
+      "unverified": [
+        "PayPal 付款",
+        "台灣可否註冊與收款"
+      ],
+      "caveat": null,
+      "login_url": null
     },
     {
       "id": "prolific",
@@ -209,22 +265,29 @@
       "language": "英文為主",
       "thresholds": [
         "waitlist",
-        "min_payout",
-        "screener"
+        "id_verify",
+        "min_payout"
       ],
-      "tip": "台灣可申請但偶爾要排候補；案子出現後要快搶，名額很快額滿。",
+      "tip": "流程：加入候補 → 收到邀請信 → 驗證 Email、手機與身分證件（約 15 分鐘）→ 填「About You」問卷，填越完整越容易被邀請。",
       "checks": null,
-      "source": "使用者提供（未驗證）",
+      "source": "使用者提供＋官方說明（2026-12-09 查證候補與驗證流程）",
       "hero_big": "$8+／小時",
       "hero_small": "保障時薪；滿 $6 可提領",
-      "initials": "PR"
+      "initials": "PR",
+      "tasks_url": null,
+      "caveat": "官方說明支援「大多數 OECD 國家」，台灣不是 OECD 成員，能否註冊請先對照官方支援國家清單，不要預設可用。",
+      "unverified": [
+        "台灣可否註冊與收款",
+        "保障時薪與提領門檻"
+      ],
+      "login_url": null
     },
     {
       "id": "userinterviews",
       "name": "User Interviews",
       "category": "深度訪談",
       "url": "https://www.userinterviews.com/",
-      "signup_url": "https://www.userinterviews.com/participants",
+      "signup_url": "https://www.userinterviews.com/hello",
       "tasks": "一對一線上訪談、焦點團體，可瀏覽公開招募專案",
       "reward_text": "時薪約 $30～$100+",
       "reward_usd_min": 30,
@@ -243,19 +306,27 @@
         "speak_en",
         "device"
       ],
-      "tip": "多數案子要填篩選問卷；勤於回覆並如實填寫職業與消費習慣。",
+      "tip": "公開研究列表每天更新、不需登入即可看；申請時要填篩選問卷，研究者審核通過後才會寄排程信。",
       "checks": null,
-      "source": "使用者提供（未驗證；收款方式待確認）",
+      "source": "使用者提供＋官方頁面（2026-12-09 查證公開研究列表）",
       "hero_big": "$30～$100+",
       "hero_small": "每小時訪談",
-      "initials": "UI"
+      "initials": "UI",
+      "tasks_url": "https://www.userinterviews.com/participant-studies/new-studies",
+      "unverified": [
+        "收款方式是否含 PayPal",
+        "報酬金額（官方稱平均超過 $45／次，為宣傳數字）",
+        "台灣可否註冊與收款"
+      ],
+      "caveat": null,
+      "login_url": null
     },
     {
       "id": "respondent",
       "name": "Respondent",
       "category": "深度訪談",
       "url": "https://www.respondent.io/",
-      "signup_url": "https://www.respondent.io/",
+      "signup_url": "https://app.respondent.io/next/participants/signup",
       "tasks": "B2B 專業人士與特定消費族群訪談",
       "reward_text": "單次常達 $50～$200",
       "reward_usd_min": 50,
@@ -265,21 +336,29 @@
       "difficulty": 5,
       "pass_chance": 1,
       "payout": [
-        "PayPal"
+        "Tremendous"
       ],
       "tw_ok": true,
       "language": "英文為主",
       "thresholds": [
+        "paypal_unconfirmed",
         "pro_check",
         "screener",
         "speak_en"
       ],
-      "tip": "報酬最高但對職業背景審核最嚴；有專業職稱與產業經驗才值得投入。",
+      "tip": "報酬最高但對職業背景審核最嚴；有專業職稱與產業經驗才值得投入。可先在公開研究案列表看有哪些案子。",
       "checks": null,
-      "source": "使用者提供（未驗證）",
+      "source": "使用者提供＋官方頁面（2026-12-09 查證付款方式與公開研究案列表）",
       "hero_big": "$50～$200",
       "hero_small": "每次訪談",
-      "initials": "RS"
+      "initials": "RS",
+      "tasks_url": "https://www.respondent.io/research-projects",
+      "caveat": "官方資料顯示報酬由 Tremendous 發放，不是直接用 PayPal，能否選 PayPal 請註冊後確認。多數參與者每月約只有 1～3 次邀請。",
+      "unverified": [
+        "是否能以 PayPal 領款",
+        "台灣可否註冊與收款"
+      ],
+      "login_url": null
     }
   ],
   "prep_checklist": [
@@ -319,5 +398,6 @@
       "id": "alerts",
       "text": "開啟各平台的新案通知，名額有限的案子要快搶"
     }
-  ]
+  ],
+  "links_verified_at": "2026-12-09"
 }
