@@ -1,1 +1,57 @@
-# salary-increasing
+# 研究賺錢
+
+台灣可用、全球可申請、支援 PayPal 的**使用者研究有償平台**清單。
+Instagram 風格的 PWA，可依難度、報酬、期望值排序，並標示特殊門檻。
+
+## 功能
+
+- **首頁**：每個平台一張貼文卡。限動圈快速篩選（新手友善、高報酬、有特殊門檻、中文可用），可切換三種排序
+- **比較**：一表比較，欄位可排序
+- **準備**：申請前檢查清單（PayPal、麥克風、時區…）
+- **我的**：記錄各平台狀態（未開始 → 已註冊 → 篩選中 → 已接案 → 已提領），只存在本機
+
+## 如何看待資料（請先讀）
+
+| 欄位 | 來源 | 可信度 |
+|---|---|---|
+| 報酬、任務類型、門檻 | 人工整理，來自網路搜尋資料 | **尚未逐一對官方頁面驗證** |
+| `difficulty`、`pass_chance` | 主觀估計 | 非官方數據，只用來排序 |
+| 期望值 | 預估時薪中位數 × 通過率／5 | 粗估，僅供比較 |
+| `checks` | 自動檢查（網站可否連線、是否提及 PayPal） | 機器產生 |
+
+**自動更新只做「檢查」，不改報酬數字。** 這些平台的案源多在登入後才看得到，爬取通常違反服務條款，網頁文字也不穩定，自動改寫容易寫錯。
+`scripts/refresh.mjs` 只記錄公開頁面的連線狀態，被網站擋住（403/429/503）會標為 `blocked`，不代表網站失效。
+報酬與門檻請你定期對照官方頁面，更新 `data.json`。
+
+## 自動更新
+
+`.github/workflows/refresh.yml` 每週一（台灣時間 11:17）執行檢查，有變動才提交 `data.json`。也可在 GitHub 的 Actions 頁手動執行。
+
+本機執行：
+
+```bash
+node scripts/refresh.mjs          # Node 18+
+```
+
+## 部署
+
+1. 合併到預設分支
+2. GitHub → Settings → Pages → Source 選 `Deploy from a branch`，分支選 `main`、資料夾 `/ (root)`
+3. 用手機開啟網址，加入主畫面即可當 App 使用
+
+本機預覽：`python3 -m http.server 8801`，開 http://localhost:8801
+
+## 結構
+
+```
+index.html / styles.css / app.js   介面
+data.json                          平台資料（唯一資料來源）
+manifest.webmanifest / sw.js       PWA（可離線）
+icons/                             圖示
+scripts/refresh.mjs                公開頁面檢查
+.github/workflows/refresh.yml      每週排程
+```
+
+## 新增平台
+
+在 `data.json` 的 `platforms` 加一筆即可，欄位照現有平台填寫。`thresholds` 的值要對應 `threshold_types`。

@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "updated_at": null,
+  "note": "報酬、門檻、難度欄位為人工整理，來源為使用者提供的網路搜尋資料，尚未逐一驗證。checks 欄位由 scripts/refresh.mjs 自動更新（只記錄網站可否連線與是否提及 PayPal，不會改動報酬數字）。difficulty / pass_chance 為主觀估計，非官方數據。",
+  "threshold_types": {
+    "speak_en": {
+      "label": "需英文口說",
+      "level": "warn"
+    },
+    "waitlist": {
+      "label": "需排候補",
+      "level": "warn"
+    },
+    "screener": {
+      "label": "需通過篩選問卷",
+      "level": "warn"
+    },
+    "pro_check": {
+      "label": "職業背景審核",
+      "level": "hard"
+    },
+    "device": {
+      "label": "需麥克風／螢幕錄製",
+      "level": "info"
+    },
+    "tech": {
+      "label": "需技術／測試背景",
+      "level": "hard"
+    },
+    "min_payout": {
+      "label": "有最低提領額",
+      "level": "info"
+    },
+    "zh_ok": {
+      "label": "支援中文",
+      "level": "good"
+    }
+  },
+  "platforms": [
+    {
+      "id": "usertesting",
+      "name": "UserTesting",
+      "category": "易用性測試",
+      "url": "https://www.usertesting.com/",
+      "signup_url": "https://www.usertesting.com/get-paid-to-test",
+      "tasks": "邊操作網站或原型、邊錄螢幕並用口說講出想法；另有真人即時訪談",
+      "reward_text": "單次 15～20 分鐘約 $10；真人訪談 $30～$120",
+      "reward_usd_min": 10,
+      "reward_usd_max": 120,
+      "est_hourly_min": 30,
+      "est_hourly_max": 60,
+      "difficulty": 3,
+      "pass_chance": 3,
+      "payout": [
+        "PayPal"
+      ],
+      "tw_ok": true,
+      "language": "英文為主",
+      "thresholds": [
+        "speak_en",
+        "screener",
+        "device"
+      ],
+      "tip": "先完成註冊時的範例測試；個人檔案越完整，被配對到的案子越多。",
+      "checks": null,
+      "source": "使用者提供（未驗證）",
+      "hero_big": "$10 起",
+      "hero_small": "15～20 分鐘／次；訪談最高 $120",
+      "initials": "UT"
+    },
+    {
+      "id": "userfeel",
+      "name": "Userfeel",
+      "category": "易用性測試",
+      "url": "https://www.userfeel.com/",
+      "signup_url": "https://www.userfeel.com/become-a-tester",
+      "tasks": "錄屏易用性測試，部分專案提供中文",
+      "reward_text": "10～20 分鐘約 $10",
+      "reward_usd_min": 10,
+      "reward_usd_max": 10,
+      "est_hourly_min": 30,
+      "est_hourly_max": 60,
+      "difficulty": 2,
+      "pass_chance": 3,
+      "payout": [
+        "PayPal",
+        "Payoneer"
+      ],
+      "tw_ok": true,
+      "language": "支援繁體中文與英文",
+      "thresholds": [
+        "zh_ok",
+        "device"
+      ],
+      "tip": "有中文專案是少數能不靠英文口說的入口，適合先暖身。",
+      "checks": null,
+      "source": "使用者提供（未驗證）",
+      "hero_big": "$10",
+      "hero_small": "10～20 分鐘／次",
+      "initials": "UF"
+    },
+    {
+      "id": "playbookux",
+      "name": "PlaybookUX",
+      "category": "易用性測試",
+      "url": "https://www.playbookux.com/",
+      "signup_url": "https://www.playbookux.com/become-a-participant/",
+      "tasks": "無主持人（Unmoderated）錄屏測試",
+      "reward_text": "10～20 分鐘約 $10",
+      "reward_usd_min": 10,
+      "reward_usd_max": 10,
+      "est_hourly_min": 30,
+      "est_hourly_max": 60,
+      "difficulty": 2,
+      "pass_chance": 3,
+      "payout": [
+        "PayPal"
+      ],
+      "tw_ok": true,
+      "language": "英文為主",
+      "thresholds": [
+        "speak_en",
+        "screener",
+        "device"
+      ],
+      "tip": "全球可註冊，但要通過每個案子的篩選才能接案。",
+      "checks": null,
+      "source": "使用者提供（未驗證）",
+      "hero_big": "$10",
+      "hero_small": "10～20 分鐘／次",
+      "initials": "PB"
+    },
+    {
+      "id": "usercrowd",
+      "name": "UserCrowd",
+      "category": "快速任務",
+      "url": "https://www.usercrowd.com/",
+      "signup_url": "https://www.usercrowd.com/",
+      "tasks": "1～10 分鐘的點擊、設計偏好問答",
+      "reward_text": "單題約 $0.20～$2.60",
+      "reward_usd_min": 0.2,
+      "reward_usd_max": 2.6,
+      "est_hourly_min": 3,
+      "est_hourly_max": 15,
+      "difficulty": 1,
+      "pass_chance": 4,
+      "payout": [
+        "PayPal"
+      ],
+      "tw_ok": true,
+      "language": "英文介面，任務多為點選",
+      "thresholds": [],
+      "tip": "不需要口說，適合碎片時間；單價低，不要期待當主要收入。",
+      "checks": null,
+      "source": "使用者提供（未驗證；PayPal 支援待確認）",
+      "hero_big": "$0.2～$2.6",
+      "hero_small": "1～10 分鐘／題",
+      "initials": "UC"
+    },
+    {
+      "id": "utest",
+      "name": "uTest",
+      "category": "軟體／App 測試",
+      "url": "https://www.utest.com/",
+      "signup_url": "https://www.utest.com/signup",
+      "tasks": "找 Bug、功能測試、AI 訓練任務",
+      "reward_text": "依任務與發現的 Bug 數量計價",
+      "reward_usd_min": null,
+      "reward_usd_max": null,
+      "est_hourly_min": null,
+      "est_hourly_max": null,
+      "difficulty": 4,
+      "pass_chance": 2,
+      "payout": [
+        "PayPal"
+      ],
+      "tw_ok": true,
+      "language": "英文為主",
+      "thresholds": [
+        "speak_en",
+        "tech",
+        "screener"
+      ],
+      "tip": "提供新手教學；收入取決於抓 Bug 的品質，新手前期常是零。",
+      "checks": null,
+      "source": "使用者提供（未驗證）",
+      "hero_big": "依 Bug 計價",
+      "hero_small": "按任務與發現數量",
+      "initials": "uT"
+    },
+    {
+      "id": "prolific",
+      "name": "Prolific",
+      "category": "學術／AI 研究",
+      "url": "https://www.prolific.com/",
+      "signup_url": "https://www.prolific.com/participants",
+      "tasks": "學術問卷、AI 資料標註與測試，牛津大學團隊創立",
+      "reward_text": "保障時薪 $8／£6 以上；滿 $6 可提領",
+      "reward_usd_min": null,
+      "reward_usd_max": null,
+      "est_hourly_min": 8,
+      "est_hourly_max": 15,
+      "difficulty": 2,
+      "pass_chance": 3,
+      "payout": [
+        "PayPal"
+      ],
+      "tw_ok": true,
+      "language": "英文為主",
+      "thresholds": [
+        "waitlist",
+        "min_payout",
+        "screener"
+      ],
+      "tip": "台灣可申請但偶爾要排候補；案子出現後要快搶，名額很快額滿。",
+      "checks": null,
+      "source": "使用者提供（未驗證）",
+      "hero_big": "$8+／小時",
+      "hero_small": "保障時薪；滿 $6 可提領",
+      "initials": "PR"
+    },
+    {
+      "id": "userinterviews",
+      "name": "User Interviews",
+      "category": "深度訪談",
+      "url": "https://www.userinterviews.com/",
+      "signup_url": "https://www.userinterviews.com/participants",
+      "tasks": "一對一線上訪談、焦點團體，可瀏覽公開招募專案",
+      "reward_text": "時薪約 $30～$100+",
+      "reward_usd_min": 30,
+      "reward_usd_max": 100,
+      "est_hourly_min": 30,
+      "est_hourly_max": 100,
+      "difficulty": 3,
+      "pass_chance": 2,
+      "payout": [
+        "PayPal"
+      ],
+      "tw_ok": true,
+      "language": "視專案而定",
+      "thresholds": [
+        "screener",
+        "speak_en",
+        "device"
+      ],
+      "tip": "多數案子要填篩選問卷；勤於回覆並如實填寫職業與消費習慣。",
+      "checks": null,
+      "source": "使用者提供（未驗證；收款方式待確認）",
+      "hero_big": "$30～$100+",
+      "hero_small": "每小時訪談",
+      "initials": "UI"
+    },
+    {
+      "id": "respondent",
+      "name": "Respondent",
+      "category": "深度訪談",
+      "url": "https://www.respondent.io/",
+      "signup_url": "https://www.respondent.io/",
+      "tasks": "B2B 專業人士與特定消費族群訪談",
+      "reward_text": "單次常達 $50～$200",
+      "reward_usd_min": 50,
+      "reward_usd_max": 200,
+      "est_hourly_min": 50,
+      "est_hourly_max": 200,
+      "difficulty": 5,
+      "pass_chance": 1,
+      "payout": [
+        "PayPal"
+      ],
+      "tw_ok": true,
+      "language": "英文為主",
+      "thresholds": [
+        "pro_check",
+        "screener",
+        "speak_en"
+      ],
+      "tip": "報酬最高但對職業背景審核最嚴；有專業職稱與產業經驗才值得投入。",
+      "checks": null,
+      "source": "使用者提供（未驗證）",
+      "hero_big": "$50～$200",
+      "hero_small": "每次訪談",
+      "initials": "RS"
+    }
+  ],
+  "prep_checklist": [
+    {
+      "id": "paypal",
+      "text": "完成 PayPal 帳戶並確認可收美金（先確認台灣帳戶的驗證狀態）"
+    },
+    {
+      "id": "mic",
+      "text": "麥克風收音測試：安靜環境、能清楚錄到自己的聲音"
+    },
+    {
+      "id": "net",
+      "text": "網路穩定，並測試螢幕錄製是否流暢"
+    },
+    {
+      "id": "browser",
+      "text": "使用最新版 Chrome，並允許麥克風與螢幕分享權限"
+    },
+    {
+      "id": "intro",
+      "text": "備好 30 秒英文自我介紹與「邊操作邊說出想法」的練習"
+    },
+    {
+      "id": "profile",
+      "text": "個人檔案在各平台保持一致（職業、設備、消費習慣），不要前後矛盾"
+    },
+    {
+      "id": "tz",
+      "text": "確認案源與訪談時間的時區換算（台灣為 UTC+8）"
+    },
+    {
+      "id": "tax",
+      "text": "留意各平台是否要求身分驗證或稅務資料，申請時照實填寫"
+    },
+    {
+      "id": "alerts",
+      "text": "開啟各平台的新案通知，名額有限的案子要快搶"
+    }
+  ]
+}
