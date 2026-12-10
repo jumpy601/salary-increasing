@@ -5,51 +5,81 @@
   "threshold_types": {
     "speak_en": {
       "label": "需英文口說",
-      "level": "warn"
+      "level": "warn",
+      "icon": "🗣️",
+      "short": "英文口說"
     },
     "waitlist": {
       "label": "需排候補",
-      "level": "warn"
+      "level": "warn",
+      "icon": "⏳",
+      "short": "候補"
     },
     "screener": {
       "label": "需通過篩選問卷",
-      "level": "warn"
+      "level": "warn",
+      "icon": "📝",
+      "short": "篩選問卷"
     },
     "pro_check": {
       "label": "職業背景審核",
-      "level": "hard"
+      "level": "hard",
+      "icon": "💼",
+      "short": "職業審核"
     },
     "device": {
       "label": "需麥克風／螢幕錄製",
-      "level": "info"
+      "level": "info",
+      "icon": "🎤",
+      "short": "麥克風"
     },
     "tech": {
       "label": "需技術／測試背景",
-      "level": "hard"
+      "level": "hard",
+      "icon": "🛠️",
+      "short": "技術背景"
     },
     "min_payout": {
       "label": "有最低提領額",
-      "level": "info"
+      "level": "info",
+      "icon": "💳",
+      "short": "最低提領"
     },
     "zh_ok": {
       "label": "支援中文",
-      "level": "good"
+      "level": "good",
+      "icon": "🇹🇼",
+      "short": "中文"
     },
     "id_verify": {
       "label": "需身分證件驗證",
-      "level": "warn"
+      "level": "warn",
+      "icon": "🪪",
+      "short": "證件驗證"
     },
     "qual_test": {
       "label": "需通過不計酬資格測試",
-      "level": "warn"
+      "level": "warn",
+      "icon": "🧪",
+      "short": "資格測試"
     },
     "sms_verify": {
       "label": "需手機簡訊驗證",
-      "level": "info"
+      "level": "info",
+      "icon": "📱",
+      "short": "簡訊驗證"
     },
     "paypal_unconfirmed": {
       "label": "PayPal 待確認",
-      "level": "hard"
+      "level": "hard",
+      "icon": "❓",
+      "short": "PayPal?"
+    },
+    "tw_unclear": {
+      "label": "台灣是否支援待確認",
+      "level": "hard",
+      "icon": "🌏",
+      "short": "台灣?"
     }
   },
   "platforms": [
@@ -218,7 +248,7 @@
       "name": "UserCrowd",
       "category": "快速任務",
       "url": "https://www.usercrowd.com/",
-      "signup_url": "https://app.usercrowd.com/users/sign_up",
+      "signup_url": "https://www.usercrowd.com/",
       "tasks": "1～10 分鐘的點擊、設計偏好問答",
       "reward_text": "測驗約 $0.20／分鐘（多數 $0.20～$1.00）；訪談 60 分鐘約 $52.50；餘額滿 $10 可提領",
       "reward_usd_min": 0.2,
@@ -244,10 +274,6 @@
           "url": {
             "reachable": true,
             "status": 200
-          },
-          "signup_url": {
-            "reachable": false,
-            "status": 404
           }
         }
       },
@@ -337,6 +363,7 @@
       "tw_ok": true,
       "language": "英文為主",
       "thresholds": [
+        "tw_unclear",
         "waitlist",
         "id_verify",
         "min_payout"
@@ -484,39 +511,48 @@
   "prep_checklist": [
     {
       "id": "paypal",
-      "text": "完成 PayPal 帳戶並確認可收美金（先確認台灣帳戶的驗證狀態）"
+      "text": "PayPal 帳戶可收美金",
+      "icon": "💳"
     },
     {
       "id": "mic",
-      "text": "麥克風收音測試：安靜環境、能清楚錄到自己的聲音"
+      "text": "麥克風收音清楚，環境安靜",
+      "icon": "🎤"
     },
     {
       "id": "net",
-      "text": "網路穩定，並測試螢幕錄製是否流暢"
+      "text": "網路穩定，螢幕錄製流暢",
+      "icon": "📶"
     },
     {
       "id": "browser",
-      "text": "使用最新版 Chrome，並允許麥克風與螢幕分享權限"
+      "text": "最新版 Chrome，允許麥克風與螢幕分享",
+      "icon": "🌐"
     },
     {
       "id": "intro",
-      "text": "備好 30 秒英文自我介紹與「邊操作邊說出想法」的練習"
+      "text": "30 秒英文自我介紹＋邊做邊說練習",
+      "icon": "🗣️"
     },
     {
       "id": "profile",
-      "text": "個人檔案在各平台保持一致（職業、設備、消費習慣），不要前後矛盾"
+      "text": "各平台個人檔案保持一致",
+      "icon": "🪪"
     },
     {
       "id": "tz",
-      "text": "確認案源與訪談時間的時區換算（台灣為 UTC+8）"
+      "text": "時區換算（台灣 UTC+8）",
+      "icon": "🕐"
     },
     {
       "id": "tax",
-      "text": "留意各平台是否要求身分驗證或稅務資料，申請時照實填寫"
+      "text": "留意身分驗證與稅務資料",
+      "icon": "📄"
     },
     {
       "id": "alerts",
-      "text": "開啟各平台的新案通知，名額有限的案子要快搶"
+      "text": "開啟新案通知，名額有限要快搶",
+      "icon": "🔔"
     }
   ],
   "links_verified_at": "2026-12-09"

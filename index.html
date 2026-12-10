@@ -26,10 +26,20 @@
     <!-- 首頁 -->
     <section id="view-feed" class="view" aria-label="平台動態">
       <div class="stories" id="stories" role="tablist" aria-label="快速篩選"></div>
+
+      <section class="mapcard" aria-labelledby="mapTitle">
+        <div class="mapcard-head">
+          <h2 id="mapTitle">機會地圖</h2>
+          <span class="mapcard-sub">圓越大＝通過率越高（估）</span>
+        </div>
+        <div id="map"></div>
+        <div class="map-info" id="mapInfo" aria-live="polite"></div>
+        <p class="caveat-line">難度、通過率與時薪皆為估計值，非官方數據</p>
+      </section>
+
       <div class="sortbar" role="group" aria-label="排序方式">
-        <span class="sortbar-label">排序</span>
         <button class="seg" data-sort="difficulty" aria-pressed="true">難度 低→高</button>
-        <button class="seg" data-sort="reward" aria-pressed="false">報酬 高→低</button>
+        <button class="seg" data-sort="reward" aria-pressed="false">時薪 高→低</button>
         <button class="seg" data-sort="ev" aria-pressed="false">期望值 高→低</button>
       </div>
       <p class="sort-hint" id="sortHint"></p>
@@ -38,24 +48,34 @@
 
     <!-- 比較 -->
     <section id="view-compare" class="view" hidden aria-label="平台比較">
-      <h2 class="section-title">一表比較</h2>
-      <p class="section-sub">點欄位標題可排序。難度與通過率為主觀估計。</p>
-      <div class="table-wrap"><table id="compareTable"></table></div>
+      <div class="view-head">
+        <h2 class="section-title">預估時薪範圍</h2>
+        <div class="toggle" role="group" aria-label="檢視方式">
+          <button class="seg" data-cmpview="chart" aria-pressed="true">圖表</button>
+          <button class="seg" data-cmpview="table" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div class="sortbar" role="group" aria-label="排序方式">
+        <button class="seg" data-sort="difficulty" aria-pressed="true">難度 低→高</button>
+        <button class="seg" data-sort="reward" aria-pressed="false">時薪 高→低</button>
+        <button class="seg" data-sort="ev" aria-pressed="false">期望值 高→低</button>
+      </div>
+      <div id="compareChart"></div>
+      <div class="table-wrap" id="compareTableWrap" hidden><table id="compareTable"></table></div>
+      <p class="caveat-line">美元／小時，通過篩選後的估計，未計入落選機率</p>
     </section>
 
     <!-- 準備清單 -->
     <section id="view-prep" class="view" hidden aria-label="準備清單">
       <h2 class="section-title">申請前準備</h2>
-      <p class="section-sub">卡關通常不在找不到平台，而在通過篩選。先把這些備齊。</p>
+      <div class="ring-wrap" id="prepRing"></div>
       <div id="prepList" class="prep-list"></div>
-      <div class="progress" aria-hidden="true"><div class="progress-bar" id="prepBar"></div></div>
-      <p class="progress-text" id="prepText"></p>
     </section>
 
     <!-- 我的進度 -->
     <section id="view-mine" class="view" hidden aria-label="我的進度">
       <h2 class="section-title">我的進度</h2>
-      <p class="section-sub">在首頁卡片上更新狀態，這裡會自動整理。資料只存在這台裝置。</p>
+      <div id="pipeline" class="pipeline"></div>
       <div id="mineList"></div>
     </section>
   </main>
