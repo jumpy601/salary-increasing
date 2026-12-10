@@ -74,3 +74,16 @@ scripts/refresh.mjs                公開頁面檢查
 ## 新增平台
 
 在 `data.json` 的 `platforms` 加一筆即可，欄位照現有平台填寫。`thresholds` 的值要對應 `threshold_types`。
+
+## App 圖示
+
+原圖存放在 `docs/assets/app-icon-source.png`（滿版方形，不需補角、擦 logo 或調色）。
+產生各尺寸（`icons/` 內四個檔案）的方式：
+
+```bash
+python3 make_icon.py sizes docs/assets/app-icon-source.png icons/
+# 產生 apple-touch-icon.png(180)、icon-192.png、icon-512.png、icon-maskable-512.png
+# 本專案的 maskable 檔名為 icons/maskable-512.png
+```
+
+換圖示後請遞增 `sw.js` 的 `VERSION`。iPhone 已加入主畫面的圖示通常不會自動更新，需刪除後從 Safari 重新「加入主畫面」。
