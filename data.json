@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T10:29:13.135Z",
+  "updated_at": "2026-12-28T11:23:23.143Z",
   "note": "報酬、門檻、難度欄位為人工整理，來源為使用者提供的網路搜尋資料，尚未逐一驗證。checks 欄位由 scripts/refresh.mjs 自動更新（只記錄網站可否連線與是否提及 PayPal，不會改動報酬數字）。difficulty / pass_chance 為主觀估計，非官方數據。 links_verified_at 為連結網址（註冊頁、公開任務頁）經官方搜尋結果確認存在的日期；unverified 欄位列出尚未確認的說法。",
   "threshold_types": {
     "speak_en": {
@@ -109,7 +109,7 @@
       ],
       "tip": "申請流程：確認 Email → 設定 PayPal → 填個人資料 → 完成練習測試，約 15～20 分鐘，通常幾天內回覆。付款約在完成後 14 天。",
       "checks": {
-        "checked_at": "2026-12-21T10:29:13.135Z",
+        "checked_at": "2026-12-28T11:23:23.143Z",
         "paypal_mentioned": false,
         "links": {
           "signup_url": {
@@ -161,7 +161,7 @@
       ],
       "tip": "新手要先通過不計酬的資格測試（驗證麥克風、鏡頭與口說品質）。電腦需 Windows／Mac，手機測試要裝 Userfeel App。",
       "checks": {
-        "checked_at": "2026-12-21T10:29:13.135Z",
+        "checked_at": "2026-12-28T11:23:23.143Z",
         "paypal_mentioned": false,
         "links": {
           "signup_url": {
@@ -214,7 +214,7 @@
       ],
       "tip": "免費建立測試者帳號 → 填個人資料 → 完成練習測試後即可接案。官方 FAQ 提到 PayPal 付款。",
       "checks": {
-        "checked_at": "2026-12-21T10:29:13.135Z",
+        "checked_at": "2026-12-28T11:23:23.143Z",
         "paypal_mentioned": false,
         "links": {
           "login_url": {
@@ -268,7 +268,7 @@
       ],
       "tip": "由 Lyssna 營運，僅 PayPal 付款，約 7 個工作天入帳。官方自己都說不適合當主要收入。每人限一個帳號，刪除後無法再註冊。",
       "checks": {
-        "checked_at": "2026-12-21T10:29:13.135Z",
+        "checked_at": "2026-12-28T11:23:23.143Z",
         "paypal_mentioned": true,
         "links": {
           "url": {
@@ -318,7 +318,7 @@
       ],
       "tip": "專案看板每天更新、可直接瀏覽；申請專案要先加入社群（看板上每個專案底部有 Join 連結）。多數專案只有被邀請才會通知你。",
       "checks": {
-        "checked_at": "2026-12-21T10:29:13.135Z",
+        "checked_at": "2026-12-28T11:23:23.143Z",
         "paypal_mentioned": false,
         "links": {
           "url": {
@@ -374,7 +374,7 @@
       ],
       "tip": "流程：加入候補 → 收到邀請信 → 驗證 Email、手機與身分證件（約 15 分鐘）→ 填「About You」問卷，填越完整越容易被邀請。",
       "checks": {
-        "checked_at": "2026-12-21T10:29:13.135Z",
+        "checked_at": "2026-12-28T11:23:23.143Z",
         "paypal_mentioned": false,
         "links": {
           "url": {
@@ -425,14 +425,14 @@
       ],
       "tip": "公開研究列表每天更新、不需登入即可看；申請時要填篩選問卷，研究者審核通過後才會寄排程信。",
       "checks": {
-        "checked_at": "2026-12-21T10:29:13.135Z",
+        "checked_at": "2026-12-28T11:23:23.143Z",
         "paypal_mentioned": false,
         "links": {
-          "signup_url": {
+          "tasks_url": {
             "reachable": true,
             "status": 200
           },
-          "tasks_url": {
+          "signup_url": {
             "reachable": true,
             "status": 200
           },
@@ -482,18 +482,18 @@
       ],
       "tip": "報酬最高但對職業背景審核最嚴；有專業職稱與產業經驗才值得投入。可先在公開研究案列表看有哪些案子。",
       "checks": {
-        "checked_at": "2026-12-21T10:29:13.135Z",
+        "checked_at": "2026-12-28T11:23:23.143Z",
         "paypal_mentioned": false,
         "links": {
-          "signup_url": {
-            "reachable": true,
-            "status": 200
-          },
           "url": {
             "reachable": true,
             "status": 200
           },
           "tasks_url": {
+            "reachable": true,
+            "status": 200
+          },
+          "signup_url": {
             "reachable": true,
             "status": 200
           }
